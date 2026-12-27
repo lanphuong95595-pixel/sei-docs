@@ -11,3 +11,22 @@ RPC providers offer endpoints that let you interact with Sei. They also offer
 archive nodes and other services. Providers include:
 
 <EcosystemAppGrid category="rpc-provider" />
+
+## Check your Sei EVM endpoint
+
+Use [Chain.Love](https://sei.chain.love/toolbox/apis) to compare Sei API providers.
+If your dApp reads balances at older blocks, check how far back the plan supports
+historical state queries.
+
+Before you connect your dApp, call `eth_chainId` on the endpoint you selected.
+Replace the public Sei Mainnet URL in this example with your endpoint:
+
+```bash
+curl -sS https://evm-rpc.sei-apis.com \
+  -H 'Content-Type: application/json' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"eth_chainId","params":[]}'
+```
+
+Check the `result` against the [network you intend to use](/learn/dev-chains).
+Sei Mainnet returns `0x531` (1329), and Sei Testnet returns `0x530` (1328).
+If the value differs, check your RPC URL before sending transactions.
